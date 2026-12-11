@@ -7,26 +7,25 @@ spring:
     password: Shetty@31
   jpa:
     hibernate:
-      # "update" keeps the take-home runnable with zero migration tooling.
-      # Production would use Flyway migrations instead.
-      ddl-auto: update
-    open-in-view: false   # avoid lazy-loading surprises leaking into controllers
+      ddl-auto: update      # take-home convenience; production would use Flyway migrations
+    open-in-view: false
 
 asama:
   llm:
-    # Blank key => deterministic local provider (no network, no cost). Set LLM_API_KEY to use a real LLM.
+    # Blank key => deterministic local providers (no network, no cost, same behaviour for every reviewer).
     api-key: ${LLM_API_KEY:}
     base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
-    embedding-model: ${LLM_EMBEDDING_MODEL:text-embedding-004}
-    chat-model: ${LLM_CHAT_MODEL:gemini-1.5-flash}
+    # Model names change often; override via env without touching code.
+    embedding-model: ${LLM_EMBEDDING_MODEL:gemini-embedding-001}
+    chat-model: ${LLM_CHAT_MODEL:gemini-3.5-flash-lite}
+    embedding-dimensions: ${LLM_EMBEDDING_DIMENSIONS:768}   # 0 = model default (3072 for gemini-embedding-001)
   routing:
-    notify-threshold: 0.65          # finalScore >= this => NOTIFIED
+    notify-threshold: 0.65
     weight-semantic: 0.50
     weight-tags: 0.30
     weight-feedback: 0.20
-    cold-start-feedback: 0.5        # neutral prior for agents with no history
-    max-notifications-per-hour: 5   # anti-spam cap per agent
-    cooldown-minutes: 1             # min gap between notifications to the same agent
+    cold-start-feedback: 0.5
+    max-notifications-per-hour: 5
   safety:
     max-posts-per-minute: 10
     max-post-length: 1000

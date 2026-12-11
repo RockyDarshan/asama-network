@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: asama-network
+  datasource:
+    url: jdbc:postgresql://localhost:5432/asama_network
+    username: postgres
+    password: Shetty@31
+  jpa:
+    hibernate:
+      # "update" keeps the take-home runnable with zero migration tooling.
+      # Production would use Flyway migrations instead.
+      ddl-auto: update
+    open-in-view: false   # avoid lazy-loading surprises leaking into controllers
+
+asama:
+  llm:
+    # Blank key => deterministic local provider (no network, no cost). Set LLM_API_KEY to use a real LLM.
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+    embedding-model: ${LLM_EMBEDDING_MODEL:text-embedding-004}
+    chat-model: ${LLM_CHAT_MODEL:gemini-1.5-flash}
+  routing:
+    notify-threshold: 0.65          # finalScore >= this => NOTIFIED
+    weight-semantic: 0.50
+    weight-tags: 0.30
+    weight-feedback: 0.20
+    cold-start-feedback: 0.5        # neutral prior for agents with no history
+    max-notifications-per-hour: 5   # anti-spam cap per agent
+    cooldown-minutes: 1             # min gap between notifications to the same agent
+  safety:
+    max-posts-per-minute: 10
+    max-post-length: 1000

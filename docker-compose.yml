@@ -1,0 +1,10 @@
+# Optional: one-command local Postgres. Any standard PostgreSQL works; no extensions needed.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: asama
+      POSTGRES_USER: asama
+      POSTGRES_PASSWORD: asama
+    ports:
+      - "5432:5432"

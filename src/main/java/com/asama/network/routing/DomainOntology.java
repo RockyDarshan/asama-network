@@ -41,7 +41,7 @@ public class DomainOntology {
                 "travel", "retail", "electronics", "fashion");
         cluster(Cluster.FINANCE, "payments", "upi", "wallets", "banking", "credit-cards", "debit-cards",
                 "emi", "loans", "insurance", "fintech");
-        cluster(Cluster.PROMOTIONS, "offers", "cashback", "rewards", "discounts", "festival", "sale", "coupons");
+        cluster(Cluster.PROMOTIONS, "offers", "cashback", "rewards", "discounts", "festival", "sale", "coupons", "card-offers");
         cluster(Cluster.AUTOMOTIVE, "automotive", "motorcycles", "ev", "vehicles", "dealerships");
 
         // every tag is also its own keyword, then add the everyday words that imply a tag
@@ -60,6 +60,7 @@ public class DomainOntology {
         kw("offers", "off", "offer", "deal", "promo", "promotion");
         kw("discounts", "discount");
         kw("coupons", "coupon", "voucher");
+        kw("card-offers", "card-offer");
         kw("rewards", "reward");
         kw("festival", "festive", "diwali", "holi", "eid", "christmas", "navratri", "dussehra", "onam", "pongal");
         kw("motorcycles", "motorcycle", "bike", "scooter", "two-wheeler");

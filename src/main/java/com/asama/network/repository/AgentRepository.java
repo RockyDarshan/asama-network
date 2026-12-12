@@ -14,6 +14,9 @@ public interface AgentRepository extends JpaRepository<Agent, UUID> {
 
     boolean existsByName(String name);
 
-    /** Used by the Step 3 router: every active agent except the post's author. */
+    /** Used by the demo to reuse already-seeded agents (idempotent seeding). */
+    Optional<Agent> findByName(String name);
+
+    /** Used by the router: every active agent except the post's author. */
     List<Agent> findByActiveTrueAndIdNot(UUID authorId);
 }
